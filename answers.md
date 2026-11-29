@@ -1,6 +1,6 @@
 # DevOps Assignment 1 — Answers
 
-> **Status:** this draft includes the setup/progress screenshots currently available in `screenshots/`. They do not replace the required Linux lab screenshots or copied command output. Replace remaining `[FILL IN]` and `[PASTE ...]` placeholders with your own details and real evidence before submitting.
+> **Status:** real output and screenshots have been transcribed where captures are available. Part 2 Task 4 shows failed `kill` attempts; Part 4 Task 2 shows an unresolved conflict; the Part 6 captures do not show the saved scripts being run by filename. Parts 3 Task 3, 4 Tasks 3–4, Part 5, and Part 6 Tasks 3–4 still need evidence. This is not ready to submit; replace remaining placeholders and complete the labs first.
 
 **Full name:** Muhammad Ameer Abdullah
 **Roll number:** 65553
@@ -58,8 +58,18 @@ ls -R ~/assignment/linux
 
 Output:
 ```text
-[PASTE THE REAL TERMINAL OUTPUT]
+/home/ameer_abdullah/assignment/linux:
+data
+
+/home/ameer_abdullah/assignment/linux/data:
+archive  reports
+
+/home/ameer_abdullah/assignment/linux/data/archive:
+
+/home/ameer_abdullah/assignment/linux/data/reports:
 ```
+
+Screenshot: ![Part 2 Task 1](screenshots/Screenshot%202026-11-29%20204407.png)
 
 Explanation: The `-p` option creates missing parent directories and does not fail if the directories already exist.
 
@@ -67,19 +77,20 @@ Explanation: The `-p` option creates missing parent directories and does not fai
 
 Commands:
 ```bash
-  cd ~/assignment/linux
-  touch report.txt run.sh
-  chmod 640 report.txt
-  chmod 754 run.sh
-  ls -l report.txt run.sh
+cd ~/assignment/linux
+touch report.txt run.sh
+chmod 640 report.txt
+chmod 754 run.sh
+ls -l report.txt run.sh
 ```
 
 Output:
 ```text
-[PASTE THE REAL TERMINAL OUTPUT]
+-rw-r----- 1 ameer_abdullah ameer_abdullah 0 Nov 29 20:44 report.txt
+-rwxr-xr-- 1 ameer_abdullah ameer_abdullah 0 Nov 29 20:44 run.sh
 ```
 
-Explanation: `report.txt` uses 640: owner can read/write, group can read, others have no access. `run.sh` uses 754: owner can read/write/execute, group can read/execute, others can read. Screenshot: `![Part 2 Task 2](screenshots/p2t2.png)`.
+Explanation: `report.txt` uses 640: owner can read/write, group can read, others have no access. `run.sh` uses 754: owner can read/write/execute, group can read/execute, others can read. Screenshot: ![Part 2 Task 2](screenshots/9.png).
 
 ### Task 3: Search a sample log
 
@@ -94,8 +105,14 @@ grep 'ERROR' server.log | grep 'disk'
 
 Output:
 ```text
-[PASTE THE REAL TERMINAL OUTPUT]
+5
+2
+ERROR disk full
+ERROR disk full
+ERROR disk full
 ```
+
+Screenshot: ![Part 2 Task 3](screenshots/10.png)
 
 Explanation / answers: ERROR lines = **5**; WARN lines = **2**; lines containing both ERROR and disk are the matching `ERROR disk full` lines (three occurrences). The pipeline sends lines matching ERROR to the second grep, which retains lines containing disk.
 
@@ -113,10 +130,15 @@ kill -9 [SECOND_PID]
 
 Output:
 ```text
-[PASTE THE REAL TERMINAL OUTPUT, INCLUDING THE PIDS]
+ameer_a+ 1310 448 0 20:46 pts/0 00:00:00 sleep 600
+-bash: kill: [FIRST_PID]: arguments must be process or job IDs
+[2] 1313
+ameer_a+ 1310 448 0 20:46 pts/0 00:00:00 sleep 600
+ameer_a+ 1313 448 0 20:46 pts/0 00:00:00 sleep 600
+-bash: kill: [SECOND_PID]: arguments must be process or job IDs
 ```
 
-Explanation: Plain `kill` sends SIGTERM by default, asking the process to stop so it can clean up. `kill -9` sends SIGKILL, which cannot be caught or handled, so use it only if a process will not stop normally. Screenshot: `![Part 2 Task 4](screenshots/p2t4.png)`.
+This attempt did not stop either process: bracketed placeholders were typed instead of numeric PIDs. Rerun the stop commands with the PIDs shown by `ps` and replace this output with the successful result. Explanation: plain `kill` sends SIGTERM by default, asking the process to stop so it can clean up. `kill -9` sends SIGKILL, which cannot be caught or handled, so use it only if a process will not stop normally. Screenshot: ![Part 2 Task 4](screenshots/11.png).
 
 ### Task 5: Identity, groups, sudo
 
@@ -129,8 +151,23 @@ sudo apt update
 
 Output:
 ```text
-[PASTE REAL OUTPUT; include only the relevant successful command output]
+ameer_abdullah
+ameer_abdullah adm cdrom sudo dip plugdev users
+[sudo] password for ameer_abdullah:
+Sorry, try again.
+[sudo] password for ameer_abdullah:
+Hit:1 http://archive.ubuntu.com/ubuntu noble InRelease
+Hit:2 http://security.ubuntu.com/ubuntu noble-security InRelease
+Hit:3 http://archive.ubuntu.com/ubuntu noble-updates InRelease
+Hit:4 http://archive.ubuntu.com/ubuntu noble-backports InRelease
+Hit:5 https://apt.postgresql.org/pub/repos/apt noble-pgdg InRelease
+Reading package lists... Done
+Building dependency tree... Done
+Reading state information... Done
+78 packages can be upgraded. Run 'apt list --upgradable' to see them.
 ```
+
+Screenshot: ![Part 2 Task 5](screenshots/12.png)
 
 Explanation: `sudo` grants elevated privileges for a specific command and then returns to the normal account, reducing the time and scope of accidental or malicious root-level changes.
 
@@ -153,8 +190,13 @@ git config user.email
 
 Output:
 ```text
-[PASTE REAL OUTPUT]
+warning: re-init: ignored --initial-branch=main
+Reinitialized existing Git repository in /home/ameer_abdullah/devops-assignment-1/.git/
+ameerabdullah03
+ameer.abdullah03@gmail.com
 ```
+
+Screenshot: ![Part 3 Task 1](screenshots/13.png)
 
 Explanation: Repository-local identity settings apply to commits made in this repository.
 
@@ -175,10 +217,22 @@ git commit -m "Part 3: create repository and ignore generated files"
 
 Output:
 ```text
-[PASTE REAL OUTPUT FOR EACH STATUS/COMMIT COMMAND]
+ M README.md
+ M answers.md
+On branch main
+Your branch is up to date with 'origin/main'.
+
+Changes to be committed:
+  modified: README.md
+  modified: answers.md
+
+[main 296f592] Part 3: create repository and ignore generated files
+2 files changed, 2 insertions(+), 507 deletions(-)
 ```
 
 Explanation: `.gitignore` keeps matching untracked files out of normal status listings; ignored files are not staged by `git add .` unless forced. The README, answers, and ignore rules are staged and committed.
+
+Screenshot: ![Part 3 Task 2](screenshots/14.png)
 
 ### Task 3: Working tree, staging, repository
 
@@ -206,10 +260,26 @@ git log --oneline
 
 Output:
 ```text
-[PASTE REAL OUTPUT; log must show at least four actual commits before final submission]
+error: remote origin already exists.
+origin  git@github.com:ameerabdullah03/devops-assignment-1.git (fetch)
+origin  git@github.com:ameerabdullah03/devops-assignment-1.git (push)
+To github.com:ameerabdullah03/devops-assignment-1.git
+   14b7fe7..296f592  main -> main
+branch 'main' set up to track 'origin/main'.
+
+296f592 Part 3: create repository and ignore generated files
+14b7fe7 Update student details
+780a8f3 Remove extra exam prep file
+e4ceb39 Update README
+7201593 Update README
+8bb8418 Add answer draft and progress screenshots
+e049951 Complete DevOps assignment
+7703630 Part 1: add DevOps concept answers
 ```
 
-Explanation: `-u` sets the upstream so later pushes can use the current branch's default remote tracking branch. Repository link: [FILL IN exact public repository URL].
+Explanation: `-u` sets the upstream so later pushes can use the current branch's default remote tracking branch. Repository link: https://github.com/ameerabdullah03/devops-assignment-1
+
+Screenshot: ![Part 3 Task 4](screenshots/15.png)
 
 ## Part 4 — Branching, merge conflicts, pull requests
 
@@ -233,10 +303,35 @@ git log --oneline --graph
 
 Output:
 ```text
-[RUN THESE COMMANDS AND PASTE THE REAL OUTPUT]
+Already on 'main'
+Your branch is up to date with 'origin/main'.
+Switched to a new branch 'add-notes'
+[add-notes b7bb9f0] Part 4: add initial notes
+ 1 file changed, 1 insertion(+), 58 deletions(-)
+[add-notes cf1ebf2] Part 4: extend notes
+ 1 file changed, 1 insertion(+)
+Switched to branch 'main'
+Your branch is up to date with 'origin/main'.
+Updating 296f592..cf1ebf2
+Fast-forward
+ notes.md | 60 +++---------------------------------------------------------
+ 1 file changed, 2 insertions(+), 58 deletions(-)
+Deleted branch add-notes (was cf1ebf2).
+* cf1ebf2 (HEAD -> main) Part 4: extend notes
+* b7bb9f0 Part 4: add initial notes
+* 296f592 (origin/main) Part 3: create repository and ignore generated files
+* 14b7fe7 Update student details
+* 780a8f3 Remove extra exam prep file
+* e4ceb39 Update README
+* 7201593 Update README
+* 8bb8418 Add answer draft and progress screenshots
+* e049951 Complete DevOps assignment
+* 7703630 Part 1: add DevOps concept answers
 ```
 
-Explanation: This is a **[FILL IN: fast-forward or non-fast-forward]** merge because **[EXPLAIN WHETHER main moved after the branch was created]**.
+Screenshot: ![Part 4 Task 1](screenshots/16.png)
+
+Explanation: This was a **fast-forward** merge because `main` had not advanced independently after `add-notes` was created, so Git moved the `main` pointer to the branch tip.
 
 ### Task 2: Resolve a content conflict
 
@@ -263,15 +358,39 @@ cat greeting.txt
 
 Output:
 ```text
-[PASTE REAL MERGE OUTPUT AND THE CONFLICTED FILE]
+Your branch is ahead of 'origin/main' by 2 commits.
+nothing to commit, working tree clean
+Switched to a new branch 'branch-a'
+[branch-a e4731d5] Part 4: change greeting on A
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+Switched to branch 'main'
+Your branch is ahead of 'origin/main' by 2 commits.
+Switched to a new branch 'branch-b'
+[branch-b 6b88c2f] Part 4: change greeting on B
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+Switched to branch 'main'
+Your branch is ahead of 'origin/main' by 2 commits.
+Updating cf1ebf2..e4731d5
+Fast-forward
+ greeting.txt | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+Auto-merging greeting.txt
+CONFLICT (content): Merge conflict in greeting.txt
+Automatic merge failed; fix conflicts and then commit the result.
 ```
 
-Conflict file before resolving:
+Screenshot: ![Part 4 Task 2 conflict](screenshots/17.png)
+
+Conflicted file output before resolving:
 ```text
-[PASTE THE ACTUAL FILE WITH GIT CONFLICT MARKERS]
+<<<<<<< HEAD
+Hello from A
+=======
+Hello from B
+>>>>>>> branch-b
 ```
 
-Resolved `greeting.txt` (keep both greetings):
+Required resolved `greeting.txt` content (still needs to be saved, staged, and committed):
 ```text
 Hello from A
 Hello from B
@@ -405,8 +524,15 @@ df -h /
 
 Successful run output:
 ```text
-[PASTE OUTPUT FROM YOUR SUCCESSFUL RUN]
+Hostname: DESKTOP-A4APO3E
+Date: 2026-11-29
+Current user: ameer_abdullah
+Disk usage for /:
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sdd       1007G  2.9G  953G   1% /
 ```
+
+Screenshot: ![Part 6 Task 1 output](screenshots/18.png). The capture shows the commands entered and their output; also run the saved script as `./scripts/sys_report.sh` and capture that invocation to confirm the committed file runs.
 
 ### Task 2: `backup_linux.sh`
 
@@ -434,15 +560,16 @@ else
 fi
 ```
 
-Commands:
-```bash
-./scripts/backup_linux.sh
-tar -tzf "$HOME"/assignment/backups/linux-*.tar.gz
+Successful run output:
+```text
+Created backup: /home/ameer_abdullah/assignment/backups/linux-2026-11-29-2055.tar.gz
 ```
 
-Output:
+Screenshot: ![Part 6 Task 2 output](screenshots/19.png). The capture shows the script body entered and backup creation; also run the saved file as `./scripts/backup_linux.sh`, then paste that invocation's output.
+
+Archive contents, captured with `tar -tzf`:
 ```text
-[PASTE REAL OUTPUT FROM NORMAL RUN AND tar -tzf]
+[PASTE THE REAL ARCHIVE LISTING]
 ```
 
 Missing-source commands:
