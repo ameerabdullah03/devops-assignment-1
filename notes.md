@@ -1,1 +1,2 @@
 First note.
+Second note.
