@@ -8,7 +8,6 @@ Coursework covering DevOps concepts, Linux command-line tools, Git and GitHub, s
 - [`scripts/`](scripts/) — the system report, Linux backup, and local website check scripts.
 - [`notes.md`](notes.md) — topic summaries for revision.
 - [`screenshots/`](screenshots/) — terminal screenshots referenced from the answers.
-- [`EXAM_PREP.md`](EXAM_PREP.md) — midterm review and practice questions.
 
 ## Run the scripts
 
