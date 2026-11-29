@@ -1,11 +1,11 @@
 # DevOps Assignment 1 — Answers
 
-> **Before submitting:** replace every `[FILL IN]` and `TODO` with your own details and real terminal output. Do not claim a command ran unless you ran it. The assignment requires commands, copied output, explanation, and screenshots where indicated. This is a preparation scaffold, not a completed submission.
+> **Status:** this draft includes the setup/progress screenshots currently available in `screenshots/`. They do not replace the required Linux lab screenshots or copied command output. Replace remaining `[FILL IN]` and `[PASTE ...]` placeholders with your own details and real evidence before submitting.
 
-**Full name:** [FILL IN]
+**Full name:** Muhammad Ameer Abdullah
 **Roll number:** [FILL IN]
 **Section:** [FILL IN]
-**GitHub repository:** [FILL IN]
+**GitHub repository:** https://github.com/ameerabdullah03/devops-assignment-1
 **Partner name:** [FILL IN]
 **Your PR to partner:** [FILL IN]
 **Partner's PR to you:** [FILL IN]
@@ -468,3 +468,14 @@ Time fields:
 - [ ] Push the repository and keep it public until marking is complete.
 - [ ] Put the repository URL, both PR URLs, partner name, full name, roll number, and section at the top or in the Classroom private comment.
 - [ ] Submit only `answers.md` (or its PDF) through the Google Classroom assignment's “Your work” section and click “Turn in” before the stated deadline.
+
+## Supplementary setup and Git progress screenshots
+
+These screenshots document setup and the initial repository push. The assignment-specific Part 2 and Part 5 screenshots still need to be captured from those lab tasks and linked in their sections above.
+
+- WSL home directory and username: ![WSL setup](screenshots/1.png)
+- Git identity and repository initialization: ![Git initialization](screenshots/2.png)
+- Initial Git status: ![Initial git status](screenshots/3.png)
+- First recorded commit: ![First commit](screenshots/4.png)
+- Initial commit history: ![Initial git log](screenshots/5.png)
+- Remote configuration and successful push: ![Successful GitHub push](screenshots/8.png)
