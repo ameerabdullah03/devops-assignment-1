@@ -3,8 +3,7 @@
 > **Status:** this draft includes the setup/progress screenshots currently available in `screenshots/`. They do not replace the required Linux lab screenshots or copied command output. Replace remaining `[FILL IN]` and `[PASTE ...]` placeholders with your own details and real evidence before submitting.
 
 **Full name:** Muhammad Ameer Abdullah
-**Roll number:** [FILL IN]
-**Section:** [FILL IN]
+**Roll number:** 65553
 **GitHub repository:** https://github.com/ameerabdullah03/devops-assignment-1
 **Partner name:** [FILL IN]
 **Your PR to partner:** [FILL IN]
